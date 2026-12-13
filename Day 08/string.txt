@@ -1,0 +1,248 @@
+Introduction (covers string introduction, vowels/consonants, character search, character frequency, first non-repeating character, reverse string, remove spaces, toggle case)
+String
+246.8k views
+·
+13 min read
+Given a string, the task is to understand how to visit each character of the string one by one and perform basic operations on it.
+
+A string is a sequence of characters. These characters can be letters, digits, spaces, or symbols.
+
+Example 1
+Input:
+
+s = "take"
+Output:
+
+Vowels = 2
+Consonants = 2
+Explanation:
+
+The vowels are a and e.
+
+The consonants are t and k.
+
+So, the string has 2 vowels and 2 consonants.
+
+Example 2
+Input:
+
+s = "Take U Forward"
+Output:
+
+String after removing spaces = "TakeUForward"
+Explanation:
+
+The original string contains spaces between words.
+
+When we traverse the string, we copy only non-space characters.
+
+So, the final string becomes "TakeUForward".
+
+Approach : Basic Character-by-Character Traversal
+
+Think of a teacher checking answer sheets in a classroom.
+The teacher does not check all answer sheets together. The teacher picks the first answer sheet, checks it, then moves to the next one, and continues this until every answer sheet is checked.
+
+String traversal works in the same way.
+We start from the first character. We check what the character is. Then we decide what to do with it.
+
+If the character is a vowel, increase vowel count.
+If the character is a consonant, increase consonant count.
+If the character is equal to the target character, increase frequency.
+If the character is a space, skip it while removing spaces.
+If the character is lowercase, convert it to uppercase while toggling case.
+
+This works because most basic string problems depend on checking each character once.
+
+The important decision is:
+What should we do with the current character?
+Once we know this, traversal becomes easy.
+
+
+Algorithm
+Start from the first character of the string.
+
+This is needed because traversal should begin from the left side.
+
+If we remove this step, we will not know where to start checking.
+
+Visit each character one by one.
+
+This is the main part of traversal.
+
+If we skip characters, the answer may become wrong because every character can affect the final result.
+
+For each character, check what operation is required.
+
+For example, we may need to count vowels, search a character, remove spaces, or toggle case.
+
+If we do not check the operation properly, we may update the wrong answer.
+
+If the task is to count vowels and consonants, check whether the character is an alphabet first.
+
+This is needed because spaces, digits, and symbols should not be counted as consonants.
+
+If we remove this check, characters like '1', '@', or space may be counted incorrectly.
+
+If the task is character search, compare the current character with the target character.
+
+If both are equal, we found the character.
+
+If we remove this comparison, we cannot know whether the target exists or not.
+
+If the task is character frequency, increase the count whenever the current character matches the target.
+
+This is needed because frequency means the number of times a character appears.
+
+If we remove this update, the count will always remain wrong.
+
+If the task is first non-repeating character, first count all character frequencies, then traverse again to find the first character with frequency 1.
+
+This is needed because we cannot know if a character is repeating until we know its total count.
+
+If we remove the second traversal, we may not return the first non-repeating character in the original order.
+
+If the task is reverse string, read characters from the end and build the answer.
+
+This is needed because reversing means the last character should come first.
+
+If we traverse normally from left to right, the string will not be reversed.
+
+If the task is remove spaces, copy only characters that are not spaces.
+
+This is needed because spaces should not be part of the final answer.
+
+If we copy every character, spaces will remain.
+
+If the task is toggle case, change lowercase letters to uppercase and uppercase letters to lowercase.This is needed because toggle case means changing the case of alphabet characters.If we do not check lowercase and uppercase separately, the conversion may become wrong.
+
+
+    # Searches for the first occurrence of the target character.
+    # Returns the index if found, otherwise returns -1.
+    def searchCharacter(self, s, target):
+        for i in range(len(s)):
+            # Return immediately because the first matching index is required.
+            if s[i] == target:
+                return i
+        # -1 is used because it cannot be a valid string index.
+        return -1
+    # Counts how many times the target character appears in the string.
+    # This comparison is case-sensitive, so 'A' and 'a' are treated differently.
+    def characterFrequency(self, s, target):
+        count = 0
+        for ch in s:
+            if ch == target:
+                count += 1
+        return count
+    # Finds the first character that appears only once in the string.
+    # It uses frequency counting first, then checks the string again to preserve order.
+    def firstNonRepeatingCharacter(self, s):
+        freq = {}
+        for ch in s:
+            freq[ch] = freq.get(ch, 0) + 1
+        # Second traversal is needed because the answer depends on original string order.
+        for ch in s:
+            if freq[ch] == 1:
+                return ch
+        # None represents that no non-repeating character exists.
+        return None
+    # Reverses the given string by reading characters from the end.
+    def reverseString(self, s):
+        result = ""
+        # The last character becomes the first character in the reversed string.
+        for i in range(len(s) - 1, -1, -1):
+            result += s[i]
+        return result
+    # Removes all normal spaces from the string.
+    def removeSpaces(self, s):
+        result = ""
+        for ch in s:
+            # Only non-space characters are copied into the result.
+            if ch != " ":
+                result += ch
+        return result
+    # Toggles the case of alphabet characters.
+    # Lowercase becomes uppercase, uppercase becomes lowercase,
+    # and digits, spaces, and symbols remain unchanged.
+    def toggleCase(self, s):
+        result = ""
+        for ch in s:
+            if ch.islower():
+                result += ch.upper()
+            elif ch.isupper():
+                result += ch.lower()
+            else:
+                # Non-alphabet characters should not be changed.
+                result += ch
+        return result
+s = "Take U Forward"
+target = "a"
+obj = Solution()
+vowels, consonants = obj.countVowelsAndConsonants(s)
+print("Vowels:", vowels)
+print("Consonants:", consonants)
+print("First index of target:", obj.searchCharacter(s, target))
+print("Target frequency:", obj.characterFrequency(s, target))
+print("First non-repeating character:", obj.firstNonRepeatingCharacter(s))
+print("Reversed string:", obj.reverseString(s))
+print("String without spaces:", obj.removeSpaces(s))
+print("Toggle case string:", obj.toggleCase(s))
+Time Complexity: O(N)
+Here, N is the length of the string.
+
+In basic traversal, we check each character one by one. So, if the string has N characters, the loop runs N times.
+
+Most operations like counting vowels, searching a character, removing spaces, reversing, and toggling case take:
+
+O(N)
+For first non-repeating character, we may traverse the string twice. But O(N) + O(N) is still treated as:
+
+O(N)
+Space Complexity: O(1) or O(N)
+For counting vowels, searching a character, or counting frequency of one character, we use only a few variables.
+
+So, space complexity is:
+
+O(1)
+For reversing a string, removing spaces, or toggling case, we create a new string to store the answer.
+
+So, space complexity is:
+
+O(N)
+For first non-repeating character, space is O(1) with a fixed-size array and O(N) with a hashmap.
+
+FAQs about Introduction to Basic Traversal in Strings
+1. What is string traversal?
+
+String traversal means visiting every character of a string one by one.
+
+2. Why is string traversal important?
+
+Many beginner string problems are solved by checking each character carefully. That is why traversal is the base of string problem solving.
+
+3. Can every string problem be solved using one traversal?
+
+No. Some problems can be solved in one traversal, but some need two traversals or extra storage.
+
+4. Why do we check whether a character is an alphabet before counting consonants?
+
+Because only alphabet letters can be vowels or consonants. Spaces, digits, and symbols should not be counted as consonants.
+
+5. Why does first non-repeating character need frequency counting?
+
+Because we need to know how many times each character appears before deciding whether it is repeating or not.
+
+6. Is reversing a string also traversal?
+
+Yes. Reversing a string is also traversal, but we start from the last character and move toward the first character.
+
+7. What is the safest way to remove spaces?
+
+Create a new string and copy only characters that are not spaces.
+
+8. What happens during toggle case?
+
+Lowercase letters become uppercase, uppercase letters become lowercase, and other characters remain unchanged.
+
+
+
